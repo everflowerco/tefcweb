@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>everflower.co — Press Kit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf8f3;
+      --black: #1a1510;
+      --brown: #3d2b1a;
+      --mustard: #c9a227;l
+      --rust: #b84c2b;
+      --forest: #2d5a3d;
+      --tape: #d4c5a9;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' heig ht='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      background-image: var(--grain);
+      color: var(--black);
+      font-family: 'Courier Prime', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── SCANLINE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,0.018) 3px,
+        rgba(0,0,0,0.018) 4px
+      );
+    }
+
+    /* ── HEADER TICKER STRIP ── */
+    .ticker-wrap {
+      background: var(--black);
+      overflow: hidden;
+      padding: 6px 0;
+      border-bottom: 3px solid var(--mustard);
+    }
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mustard);
+      padding: 0 3rem;
+    }
+    .ticker-item::before { content: '◆  '; }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      border-bottom: 3px solid var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    /* Parallax background layer — moves slower than the page via JS */
+    .hero-bg {
+      position: absolute;
+      inset: -30% 0;          /* extra height so it never gaps during parallax */
+      background-image: url("https://drive.google.com/thumbnail?id=1ZQ86aK0Z3LECddHY0oDw_P2qRFqeit3b&sz=s4000");
+      background-size: cover;
+      background-position: center center;
+      will-change: transform;
+      z-index: 0;
+    }
+    /* Brown tinted overlay for warmth */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(61, 43, 26, 0.45);
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* The logo image sits on top and scrolls normally with the page */
+    .hero-logo-img {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: min(640px, 88%);
+      height: auto;
+      filter: drop-shadow(0 4px 32px rgba(0,0,0,0.55));
+    }
+    @media (max-width: 700px) {
+      .hero { min-height: 80vh; }
+      .hero-logo-img { width: min(340px, 88%); }
+    }
+
+    /* ── SECTION CHROME ── */
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rust);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.35; }
+
+    /* ── BIO SECTION ── */
+    .bio {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      border-bottom: 2px solid var(--black);
+      overflow: hidden;
+    }
+    .bio-sidebar {
+      background: var(--brown);
+      padding: 3rem 2rem;
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      border-right: 2px solid var(--black);
+    }
+    .bio-sidebar h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      line-height: 0.9;
+      color: var(--mustard);
+    }
+    .feature-tag {
+      background: var(--mustard);
+      color: var(--black);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.8rem;
+      display: inline-block;
+    }
+    .radio-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .radio-list li {
+      font-size: 0.8rem;
+      color: var(--tape);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .radio-list li::before { content: '▸'; position: absolute; left: 0; color: var(--mustard); }
+    .bio-content {
+      padding: 3rem;
+    }
+    .bio-content p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--brown);
+      max-width: 65ch;
+    }
+    .bio-content p strong {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      color: var(--black);
+      font-size: 1.05em;
+    }
+    .bio-quote {
+      margin-top: 2.5rem;
+      border-left: 4px solid var(--mustard);
+      padding-left: 1.5rem;
+    }
+    .bio-quote p {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--brown);
+      opacity: 0.8;
+    }
+    @media (max-width: 700px) {
+      .bio { grid-template-columns: 1fr; }
+      .bio-sidebar { border-right: none; border-bottom: 2px solid var(--black); padding: 2rem 1.5rem; }
+      .bio-content { padding: 2rem 1.5rem; }
+    }
+
+    /* ── RELEASES / MEDIA ── */
+    .media-section {
+      padding: 4rem 3rem;
+      border-bottom: 2px solid var(--black);
+    }
+    @media (max-width: 700px) { .media-section { padding: 2.5rem 1.5rem; } }
+
+    /* Spotify */
+    .spotify-wrap {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Photo Carousel */
+    .carousel-outer {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .carousel-viewport {
+      flex: 1;
+      overflow: hidden;
+      border: 2px solid var(--black);
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+      will-change: transform;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: var(--black);
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .carousel-slide img:hover { transform: scale(1.03); }
+    .carousel-btn {
+      flex-shrink: 0;
+      background: var(--black);
+      color: var(--mustard);
+      border: 2px solid var(--black);
+      width: 2.8rem;
+      height: 2.8rem;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-family: 'Courier Prime', monospace;
+      transition: background 0.15s, color 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-btn:hover { background: var(--mustard); color: var(--black); }
+    .carousel-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 0.8rem;
+    }
+    .carousel-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--black);
+      opacity: 0.2;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: opacity 0.2s;
+    }
+    .carousel-dot.active { opacity: 1; background: var(--mustard); }
+
+    /* YouTube grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .video-wrap { display: flex; flex-direction: column; gap: 0.5rem; }
+    .video-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+    .video-ratio {
+      position: relative;
+      padding-top: 56.25%;
+      border: 2px solid var(--black);
+      background: var(--black);
+    }
+    .video-ratio iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── LINKS SECTION ── */
+    .links-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 2px solid var(--black);
+    }
+    .links-col {
+      padding: 3rem;
+      border-right: 2px solid var(--black);
+    }
+    .links-col:last-child { border-right: none; }
+    .links-col h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .links-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .links-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+      color: var(--black);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      padding: 0.7rem 1rem;
+      border: 2px solid transparent;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .links-list a:hover {
+      border-color: var(--black);
+      background: var(--black);
+      color: var(--mustard);
+      transform: translateX(4px);
+    }
+    .link-icon { font-size: 1.1rem; width: 1.5rem; text-align: center; flex-shrink: 0; }
+    .contact-box {
+      background: var(--black);
+      color: var(--cream);
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .contact-box p { font-size: 0.8rem; color: var(--tape); margin-bottom: 0.5rem; font-family: 'Oswald', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+    .contact-box a { color: var(--mustard); font-size: 1rem; text-decoration: none; font-family: 'Courier Prime', monospace; }
+    .contact-box a:hover { text-decoration: underline; }
+    @media (max-width: 700px) {
+      .links-section { grid-template-columns: 1fr; }
+      .links-col { border-right: none; border-bottom: 2px solid var(--black); padding: 2rem 1.5rem; }
+      .links-col:last-child { border-bottom: none; }
+    }
+
+    /* ── MORE DROPDOWN (repurposed as inline list) ── */
+    .more-section {
+      padding: 3rem;
+      background: var(--warm-white);
+      border-bottom: 2px solid var(--black);
+    }
+    @media (max-width: 700px) { .more-section { padding: 2rem 1.5rem; } }
+    .more-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px;
+      border: 2px solid var(--black);
+      background: var(--black);
+      margin-top: 1.5rem;
+    }
+    .more-item {
+      background: var(--cream);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--black);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.12s, color 0.12s;
+    }
+    .more-item:hover { background: var(--rust); color: var(--cream); }
+    .more-item::after { content: '→'; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: var(--tape);
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    @media (max-width: 700px) { footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; } }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--mustard);
+      letter-spacing: 0.05em;
+    }
+    .footer-credit {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #555;
+    }
+    .footer-credit a { color: var(--mustard); text-decoration: none; }
+    .footer-credit a:hover { text-decoration: underline; }
+
+    /* ── FADE IN ANIMATION ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+    @keyframes fadeUp { to { opacity: 1; transform: none; } }
+    .fade-in:nth-child(1) { animation-delay: 0.05s; }
+    .fade-in:nth-child(2) { animation-delay: 0.15s; }
+    .fade-in:nth-child(3) { animation-delay: 0.25s; }
+    .fade-in:nth-child(4) { animation-delay: 0.35s; }
+  </style>
+</head>
+<body>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Dallas, Texas</span>
+      <span class="ticker-item">The First Band to play on the moon</span>
+      <span class="ticker-item">KERA / KXT 91.7</span>
+      <span class="ticker-item">88.1 Indie FM</span>
+      <span class="ticker-item">89.3 KNON</span>
+      <span class="ticker-item">Songs From The Spaceport</span>
+      <span class="ticker-item">I dont know what to put here</span>
+      <span class="ticker-item">placeholder</span>
+      <span class="ticker-item">note to self, replace placeholder</span>
+      <span class="ticker-item">BOOM!</span>
+      <span class="ticker-item">POW!</span>
+      <span class="ticker-item">THWACK!</span>
+      <span class="ticker-item">ONOMATOPOEIA!</span>
+      <span class="ticker-item">ATTENTION BAJORIAN WORKERS!</span>
+      <span class="ticker-item">Intercepted Transmissions?</span>
+      <span class="ticker-item">The Hottest band on Terok Nor</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Dallas, Texas</span>
+      <span class="ticker-item">Fuzzed-Out Guitars</span>
+      <span class="ticker-item">The First Band to play on the moon</span>
+      <span class="ticker-item">Songs From The Spaceport</span>
+      <span class="ticker-item">Intercepted Transmissions?</span>
+      <span class="ticker-item">The Hottest band on Terok Nor</span>
+      <span class="ticker-item">KERA / KXT 91.7</span>
+      <span class="ticker-item">88.1 Indie FM</span>
+      <span class="ticker-item">89.3 KNON</span>
+      <span class="ticker-item">I dont know what to put here</span>
+      <span class="ticker-item">placeholder</span>
+      <span class="ticker-item">note to self, replace placeholder</span>
+      <span class="ticker-item">BOOM!</span>
+      <span class="ticker-item">POW!</span>
+      <span class="ticker-item">THWACK!</span>
+      <span class="ticker-item">ONOMATOPOEIA!</span>
+      <span class="ticker-item">ATTENTION BAJORIAN WORKERS!</span>
+    </div>
+  </div>
+
+
+  <!-- HERO: parallax band photo bg, logo img scrolls with page -->
+  <header class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <img
+      class="hero-logo-img"
+      src="https://lh3.googleusercontent.com/d/1gXvoN0Y6piXEtJQN2gwxsgu7pmCyY7aE=s4000?authuser=0"
+      alt="The Ever Flower Company logo"
+    >
+  </header>
+
+  <!-- BIO -->
+  <section class="bio">
+    <div class="bio-sidebar">
+      <div>
+        <div class="section-label" style="color:var(--mustard);">Featured On</div>
+        <ul class="radio-list">
+          <li>KERA / KXT 91.7</li>
+          <li>88.1 Indie FM</li>
+          <li>89.3 KNON</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-label" style="color:var(--mustard);">Endorsements</div>
+        <span class="feature-tag">Eastwood Guitars</span>
+      </div>
+      <div>
+        <div class="section-label" style="color:var(--mustard);">Toured</div>
+        <ul class="radio-list">
+          <li>Germany</li>
+          <li>Spain</li>
+          <li>Sweden</li>
+          <li>Dallas, Texas</li>
+          <li>Nashville, Tennessee</li>
+          <li>Denver, Colorado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bio-content">
+      <div class="section-label">About</div>
+      <p>
+        Hailing from Dallas, Texas, <strong>The Ever Flower Company</strong> is a veritable kitchen sink of roaring fuzzed-out guitars, Vintage Analog Synthesizers, Infectious Melodic Hooks, Witty Retro Aesthetics, and Pop Songwriting Sensibilities.
+      </p>
+      <br>
+      <p>
+        The Ever Flower Company has been featured on <strong>KERA/KXT 91.7</strong>, 88.1 Indie FM, and 89.3 KNON. We're truly honored to have the support of <strong>Eastwood Guitars</strong> as endorsed artists, and have been fortunate to bring our music to audiences around the world — Internationally in Germany, Spain, and Sweden, Nationally in Denver, Nashville, to right here in Dallas, Texas.
+      </p>
+      <div class="bio-quote">
+        <p>"Make it Happen Summercoat" - Rob Linehan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPOTIFY + PHOTO CAROUSEL + YOUTUBE -->
+  <section class="media-section">
+
+    <!-- SPOTIFY -->
+    <div class="section-label">Listen Now</div>
+    <div class="spotify-wrap">
+      <iframe
+        style="border-radius:20px; border: 2px solid var(--black);"
+        src="https://open.spotify.com/embed/artist/0P0Vs2xX7LqPBlSQYidytT?utm_source=generator"
+        width="100%"
+        height="380"
+        frameborder="0"
+        allowfullscreen
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      ></iframe>
+    </div>
+
+    <!-- PHOTO CAROUSEL -->
+    <div class="section-label" style="margin-top:3rem;">Photos</div>
+    <div class="carousel-outer">
+      <button class="carousel-btn carousel-prev" aria-label="Previous photo">&#8592;</button>
+      <div class="carousel-viewport" id="carouselViewport">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- photos injected by JS -->
+        </div>
+      </div>
+      <button class="carousel-btn carousel-next" aria-label="Next photo">&#8594;</button>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+
+    <!-- YOUTUBE VIDEOS -->
+<div class="section-label" style="margin-top:3rem;">Live Video</div>
+<div class="video-grid">
+  <div class="video-wrap">
+    <div class="video-label">Celtic Candy — Official Music Video</div>
+    <div class="video-ratio">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/xwMGhAXCIG0?si=zlbWc1NgQCbGMaeh&start=51&origin=https://sites.google.com"
+        title="Celtic Candy — Official Music Video"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+  </div>
+  <div class="video-wrap">
+    <div class="video-label">Smoke Clouds &amp; Water Drops</div>
+    <div class="video-ratio">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/re3IwOESSrU?rel=0&origin=https://www.everflower.co"
+        title="Smoke Clouds & Water Drops - The Ever Flower Company"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+  </div>
+  <div class="video-wrap">
+    <div class="video-label">Live Demo Reel</div>
+    <div class="video-ratio">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/ZOeSbmIZSXU?rel=0&origin=https://www.everflower.co"
+        title="The Ever Flower Company - LIVE DEMO REEL"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<iframe jsname="L5Fo6c" class="YMEQtf" sandbox="allow-scripts allow-popups allow-forms allow-same-origin allow-popups-to-escape-sandbox allow-downloads allow-modals allow-storage-access-by-user-activation" frameborder="0" aria-label="YouTube Video, THE EVER FLOWER COMPANY - CELTIC CANDY (OFFICIAL MUSIC VIDEO)" src="https://www.youtube.com/embed/xwMGhAXCIG0?embed_config=%7B%22enc%22:%22AXH1ezlBGkX6lx3so3LJPwr0-ahgwLo2ww3eMZRlforZzGs3ElyUXXY-psHxVg19A1iqrc8gBukqopWi9nA5DOseuWzcgWPLkOU0zWBVeOU34fwVCupGX31QRdQ0lvDJoE4Aw_18y4EDX-pr2GNCK_3h75CIxOQ6zRhnOUF8j6Xy7IOx%22%7D&amp;errorlinks=1" allowfullscreen=""></iframe>
+
+  </section>
+
+  <!-- LINKS + CONTACT -->
+  <section class="links-section">
+    <div class="links-col">
+      <div class="section-label">Streaming &amp; Socials</div>
+      <h3>Links</h3>
+      <ul class="links-list">
+        <li><a href="http://www.instagram.com/everflower.co" target="_blank" rel="noopener"><span class="link-icon">◎</span>Instagram</a></li>
+        <li><a href="https://www.youtube.com/channel/UCc_Lvpwqb8IhPSs8F7sZJMw" target="_blank" rel="noopener"><span class="link-icon">▶</span>YouTube</a></li>
+        <li><a href="https://open.spotify.com/artist/0P0Vs2xX7LqPBlSQYidytT" target="_blank" rel="noopener"><span class="link-icon">♫</span>Spotify</a></li>
+        <li><a href="https://music.apple.com/us/artist/the-ever-flower-company/1538497755" target="_blank" rel="noopener"><span class="link-icon">♫</span>Apple Music</a></li>
+      </ul>
+    </div>
+    <div class="links-col">
+      <div class="section-label">Get In Touch</div>
+      <h3>Contact</h3>
+      <p style="font-size:0.85rem; line-height:1.7; color:var(--brown); margin-bottom:1rem;">
+        For booking, press inquiries, and media requests, reach out directly.
+      </p>
+      <div class="contact-box">
+        <p>Email</p>
+        <a href="mailto:info@everflower.co">info@everflower.co</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE PAGES -->
+  <section class="more-section">
+    <div class="section-label">Explore More</div>
+    <div class="more-grid">
+      <a href="https://www.everflower.co/more/ever-askr" class="more-item">EVER ASKR</a>
+      <a href="https://www.everflower.co/more/celtic-candy-music-video-press-release" class="more-item">Celtic Candy Press Release</a>
+      <a href="https://www.everflower.co/more/flyer-archive" class="more-item">Flyer Archive</a>
+      <a href="/more/photo-gallery" class="more-item">Photo Gallery</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">everflower.co</div>
+    <div class="footer-credit">
+      Built on <a href="https://www.youtube.com/watch?v=K1b8AhIsSYQ&list=RDK1b8AhIsSYQ&start_radio=1">Rock and Roll</a> &nbsp;·&nbsp;
+      <a href="https://www.youtube.com/watch?v=QDia3e12czc">Careers</a> 
+    </div>
+  </footer>
+
+  <script>
+    // Parallax hero background — scrolls at 0.35x the page speed
+    const heroBg = document.getElementById('heroBg');
+    function updateParallax() {
+      heroBg.style.transform = 'translateY(' + (window.scrollY * 0.35) + 'px)';
+    }
+    window.addEventListener('scroll', updateParallax, { passive: true });
+    updateParallax();
+
+    const photos = [
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUDNHkY0382-KmVi9hLmlORiMIKFs_8hPWiBkJwR0uKYUoxwMnHVNuZCz481pDKHPiunZRnMkAPDYUBjX8kVWW2BLKfNHu709HfQwN5ZtELOQKouKJWhEf0c9FnsdtsHvaKDN-2cB-lWe9F97AfmeYO62jhCRD61tssAtvb-06AjyNeABnGd0eHSazA=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUAKOaZN-15JLtVQZXN-PlW0esBCm8nSGGCgjrC5-xN9HKmlpAfYZMyHqtw-jii_rpIvMzOWMBnHbjEsrdwKRULZAtnhGK1x6UeewJs938u-DFHOJcX3HNlw-vlVqt_kgQyCnLUY3O_Zb55oZ35WrV8INZC7hR84EXbolUgKsMeEs7ecANgGxlrWueQ=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUBOA2ZXD-K8x-FbNvJtDtxMYj-HC1MYZYzZhfRQPSzauZEMw9w2mY7nB7aXbe6UF-PtOR4bIShrO64JbIjyUwDgj6k53lkl0hPAdTDwXfg8qBD99kqFKxpUv91Uy2BdTI-kXo0bBJYPAHFgXtGkoSoPY2QfoIZdsRWJmM2yuOJ9k6U6gvRROrG5T9M=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUCXBUCYW_OnPCZRGK4MUXiPuO9CHThvh4uLi-NWUoPgtEsDIwFeDbaDatLxT5S_V1Yj1bQx59xNq6f1vG7z7w-n5OxvqGc6bXzAfxa8WJA9iqrJ8wGx1ERhChBX8OXNgNIZLPx4Sw_mjuyyw3rZsE7YKmmocrg5FROMJqtf7axGk-PVf43D5fX7Htw=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUDtqT75JoAAtYfuGItETc5ax66NsGKcD6r5MJiM_JhflfU8o_tI0ADOyhiZb7yhi64ecRgL4AaTPPI8sUmgt16VLjoIYoZI_cgYssU-9NlkFfNh6R8sA3kvkM48ZCtK9R-EXaf-FZN8CLAx3LaNGrbw7J891e0OnnAHBmVs4z4EG5WPOWwJ8_WLI_I=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUB8Mx3Rc0pyNE3n9QfWwuD5PFLK9eAq7XNu6Ustevbzmz0wg-7lixV4VxAofhH74KYDm4UsBpJyDDyusUiiSkOMNto2PEj-YQt0oUS7ps-EGL45-ybgjGdGhr6Rx4Q3mllhm43adyOcNXjGFq5LL7PjVNgKiyJludpOJqwFl0AJy99d2mosMF-1zcM=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUBF-VapYEhxmB2ndy9Bo9xGy9YB0xWKVSxhR9G_iYB4uu8yb5Bii5OlwIQwBloCEKCaEAXp6H8VaR11z8syVVVMhP_tSR5aU6KfdSE3ewAB-GWUf1RBeQnqavMlbD9y2y38hstOLVn8iKVtZ-CRD4sm31oqv03koVQ18Llkt40amB5KerV8-C4rLHQ=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUCXzJKMIf6VOb_jHF9DyF2J10j9M5OPWqhk6QS04gPGWJrjP9ft4IOXJQ5jyPfo6awfMUoBW9qxu7_CzKI27qvzqm_RrpWfkv_270x0EbbIELWUg_1sDcTZqSeYtT5f5_aNFePxXKFcgBwxKR2m7qgxg3w3aTS_WuAmg_qICTJBakcAddUJfU3bAso=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUAEQNq4aVCIUaN4Gu3gqlCit6aScmf_BtA3q3PEImIy-VRxIA4nFUYIlgHoQ7y9u_ADKbXyRLlyW8CADq9Cyoz-tRGKlkCQn-NQY0mPN41JpOXOYyanF13DAV1bkk4nXJn8zcbIpXkMPaD_aLV2-T7_dK-BfkOz4RwGnqG4Tkw636f9lkKXV_c7tcE=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUC7V1b5Do47DaJFz0-2SI1sjg5BcjUdmKmfqCNAHYeoyCYH3h1i5MSDORr0jroQHytFHId7asyq5hd_jzjNYkDCZ2CBMsR0RDWSrdt8ErDYhcDBqIaMGgCgb3sDT4N4lJQnZRv6JMznow4I_z1tLN-twuXOf00Qt4uS4wqJo0YdperKy4cso3aYkAE=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUDrf0LaGjbZAbCVDCd0a14vGLnW6v9oRKoHK7Ua3uSjCIZ9JCtsUNYbro0Hch47ycUlVvOE4ddyOIcdiVPizUpqJMTNrH4PD-l9MhETYB5SIFjrQ7kW4yKgmeAWL0ULIaslFa_c7JkdQY5CcoejCl01XXLFowLW3uYTJAQiaK3DdMPv1kmDSMeFST4=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUAIRT76xeofqfuer1oKw1snU2BdDQv5r3HIZAEEv9lVLS2B45N0BduDvb5r6HWfVi1V6txtIY0z8Rd-u-2_pEmJvyH6I8jWu5erfaDHafAZY7czOFfid9w7kV-3qVyY2U9E32ji20kLY6SOZSpFHhLdJUJbp_QcQCsVYidyYkI8_YM6mufTTcF3ceM=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUD59q-Xxy_7jQhCMD6V0bMPk9475BJ8Zg4pcA0n7kz2l4gvzqGEGIkFACiYxpnGtf_lZST2n-SiUWLO_dD7LxjaUIjkfNlLGJ0hWaeU7StKNH9jLMmTtMcePUtFmGM-ZXNhEdQuFEJyWIViZoWniXBzHliWmxzhp1loOv-L1Nu46cYltmGlhhCkugI=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUDDV5lUR5QsoPu7sG9SijzNgeBaliLfHQY0MtePR4-svXJ7dLfx10kuBUoc1ABhQw-flcmacTCf1F7R4Dq24b0M-nChe0rVmHIt0ddIKmwd-vEqLhVLpuBta3Fx4kAe1ttAxTLQBD2HjhFPjmeAw6f41ezeyESKwZvwQ9ikXowBJBBZCwoIIwT_eP4=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUAo4XfL7lSH8k9QqI3tWYi7-W93d0niLwE22WZv7lvR_FkjW4As17HPVMeSBd6H_niTTFQ1JmopziQXXJmnLOECHlEDJyjFggDDzL7GjcwPE7_MrtyrSfeF15gA36KIIO1wAaPHAD1w_OEud0mfQREX1xGJOuzcG2ps-PmGI6YQOvY9Wei7RSZhRog=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUCLZ8TVQitXSVTLEVC0KhCD1EKKSOVxZmLdjIKAS7In3UgUBHqyIs7189qzpZF-bp-DSrkNkxKosT-jJNJurHS9b6PDAHQpYIAdfu3j7guNAFurtoibiv9nlFKdo8D5_yJEhykD7Cg61dsRpNevYzmr2cvwNLUhHFbfGAIeHNW9mtTnqt2Y7UDw=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUA2Mv1BvAkB6UQIXmpHGmE7i4Ym4eg15SC0GUsHdYcDCdneEio0PpNsfWLiM4QHe5uKntT33APc4HGc8rMrVLe55s8gxVa5NWe4YeR112Z7KIKMBEqlDPkXSciETskZOv_qjPe1Dj67_JSTIlEGoydfJh3ARJiOz3ngZHfxtvykeZXZ0xfDK0cw5xA=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUBpLtO4CK-4NHwvu5tY2g6aT4jrpegSoJkfHLcAQYFtoxgB2p6Qdzc7j_lPrSniSkzB2t7Wn5iqygyi0BSQwL26xLCk6-2KrRN3oUC4bNU90TzhzPbDErmjhHXujGDRzPekm-SHle6ghZBG5LpsqeQtnWO0Jd3MOPxHX63a3JWZ6RmNI1-mN9Lw=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUBWwkPtp1pwudzvKidBqhCwXnpdE-bT-CuR-0jF5WEpNRc9FwkTwwdSXONAyJPr1VeLGk9EGej-X9xdRzNPoVX1HNGxjxbh6czUteZ0h2xq_dAv0EE68f7_nD0AsIoKNkkOh8fUxXkfJj_OdLtfLxB7VwYWTuh7jH6ySqduO2c8Ti2O7JP_ajGr=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUCtkTWJ2ojXtro9PVaJ2AwJ529qIpw7UUzsInTo9XwvGMMX70vsQCXN6iVhRpUtI4XYGINsJgAWRktl6ll-79yoyRf8XHpwUoaLr3G7-pkRsOKuDELxy57Dkx11kCszjLK5BSajLbFlfd57aaMJxZ07oPTCCY1e3q9hg17wDkobTuGMhYdUng=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUAAe02XHxW1VIoHC3Dl2jfI8WB16w57GEMHIPK8vfA2x5b_2hI4L9RNZcS9JE3ZgEinvmYqnGAL1pzytc2eD8Jp6gymxXX-9qkrMuRRCTPYm8p8d9bOVbSZROTCxH0z15epBcCCW61QeJ1qMZsORJh31xe_WK-GKXPzaKQ7BH62zIyb-W9yTaZBKjQ=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUCYyEwc9KjHisMDjZ273qSxFHnpnhzMuhvzEvUVInFa6V8y_jUeqrvR4Yv-k8_txhO1hvaXBCfb6uDixc76tTm_5k0hAmmbqiaEfFDqjW9D4RxWnDY9qijeW0zIbA-7oYZptMAyOdp0xiIeRyg6r63XX3TqadKohQrCXTV1YN1YYQ8uKjQzQCzfEC0=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUDGmyCdIdoD-r7UMgCNmL8GnqmcelLs5Kj_MIX_QMRsYmEclBZ2gOXjCkd7DxG3olT-4bDwDtGX49VVz8Az2Tk42T2IX31ixXXEsrvnOl94RWSd9vM5rYor-wihG5tGjLTVL1xBHw0n70fDKQkfKUEnLnoZchTi4ANHNKbbjYYi4cGaKhwhLtym=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUAjTdlJA3Ixb6d3LPMn3JtTv8F_Qe-or0juWXj31x8kO2cXu8t2aw3oCYmlgXTNcU8DlNnnqjYX2YxnV_BlkgkSby5u2uTlsCHKu_0jXl6tEhC4-mjDS0iYbFPQ7BsJ3STfW_CzuZh-7Jh-if_V_urnbvZUTJsV3NYjR5pKYw6uuY_mqkJLX0Ngaa8=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUCflVtWwnwgnBrgYBiHLF96hD-JJYIBSxU_--BAiSbJQHnc2kIH09_XQf1Jx-ECzpJymDcoqIUNUgXXtEjox24JbYnfGU9oudUq-yWlqQB9DkNJhCrECADwJOCgZqw-B9Zl4M8M7pJhlBPwf1X5DUA1c-PZPjO6knvQa9_pkzM79SBCdVARYLkin-k=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUCp7MM_MfUDBsncTFTfuw0He3GN6RCPnu1C0DgkGz64jShcVUnSmoLq_iEBcDS2ejUkDXdk5dRuP5RWBwP_8SDb7finP7BFEipN4jmBFgX_iFZirYOOiVL9ihs5gvl6xS4M38bFwLg29rd12ioF3vAy99VOu4Bm9HcLYiE6Bfo82D2DMqXam11H33k=w16383",
+      "https://lh3.googleusercontent.com/sitesv/AA5AbUC8VBXW1-Ez9DkthqbRfcXZHK1sL_WgJsCMc1JMTbTXF0zUbsW8dmujmM3jDjvPpb9s_lt01RDITdRPM57AoJn4eHp4iyH5IRIk4tS0bt0ONPQdoeI2bDA6sPYLdYXtw2wdbukrxlAj7eq1OmIRoetiLqTEV-fQFJsKlZee2VvTLoDLih6ERflW=w16383"
+    ];
+
+    const track = document.getElementById('carouselTrack');
+    const dotsEl = document.getElementById('carouselDots');
+    let current = 0;
+
+    // Build slides
+    photos.forEach((src, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'carousel-slide';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'The Ever Flower Company photo ' + (i + 1);
+      img.loading = 'lazy';
+      slide.appendChild(img);
+      track.appendChild(slide);
+
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(dot);
+    });
+
+    function goTo(n) {
+      current = (n + photos.length) % photos.length;
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
+      document.querySelectorAll('.carousel-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === current);
+      });
+    }
+
+    document.querySelector('.carousel-prev').addEventListener('click', () => goTo(current - 1));
+    document.querySelector('.carousel-next').addEventListener('click', () => goTo(current + 1));
+
+    // Swipe support
+    let touchStartX = 0;
+    const vp = document.getElementById('carouselViewport');
+    vp.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    vp.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+    });
+
+    // Auto-advance
+    setInterval(() => goTo(current + 1), 5000);
+  </script>
+</body>
+</html>
